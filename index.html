@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Truth Table Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Truth Table Calculator</h1>
+
+    <div class="display-row">
+      <input id="expression" type="text" placeholder="Enter expression... (A,B,C…)" maxlength="200">
+      <div class="controls">
+        <button class="small" onclick="clearExpression()">Clear</button>
+        <button class="small" onclick="backspace()">⌫</button>
+      </div>
+    </div>
+
+    <div class="keypad-grid">
+      <button onclick="insert('A')">A</button>
+      <button onclick="insert('B')">B</button>
+      <button onclick="insert('C')">C</button>
+      <button onclick="insert('D')">D</button>
+      <button onclick="insert('E')">E</button>
+      <button onclick="insert('(')">(</button>
+      <button onclick="insert(')')">)</button>
+      <button onclick="insert('¬')">¬</button>
+      <button onclick="insert('∧')">∧</button>
+      <button onclick="insert('∨')">∨</button>
+      <button onclick="insert('→')">→</button>
+      <button onclick="insert('↔')">↔</button>
+    </div>
+
+    <div class="ops-row">
+      <button onclick="insert(' AND ')">AND</button>
+      <button onclick="insert(' OR ')">OR</button>
+      <button onclick="insert(' NOT ')">NOT</button>
+    </div>
+
+    <!-- NEW TOGGLE -->
+    <div class="generate-row" style="display:flex; justify-content:space-between; align-items:center;">
+      <label>
+        <input type="checkbox" id="orderToggle">
+        Descending Order (T → F)
+      </label>
+
+      <button class="generate" onclick="generateTable()">Generate Truth Table</button>
+    </div>
+
+    <div id="table-container"></div>
+
+    <div class="help">
+      <p><b>Supported operators:</b></p>
+      <p>¬ NOT | ∧ AND | ∨ OR | → (implication) | ↔ (biconditional)</p>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
